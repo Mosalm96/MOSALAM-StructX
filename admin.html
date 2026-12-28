@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MOSALAM StructX — License &amp; Release Admin</title>
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .admin-wrap { max-width: 1180px; margin: 36px auto; padding: 0 20px; }
+    .panel { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 20px; margin-bottom: 18px; }
+    .form-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; margin-top: 12px; }
+    input, select { background: var(--bg); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 9px 12px; font-size: 0.9rem; width: 100%; }
+    table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 0.84rem; }
+    th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--border); }
+    th { color: var(--muted); font-size: 0.75rem; text-transform: uppercase; }
+    .mono { font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; }
+    .pill-active { color: #10b981; font-weight: 700; }
+    .pill-suspended, .pill-revoked, .pill-expired { color: #ef4444; font-weight: 700; }
+    .btn-sm { padding: 4px 9px; font-size: 0.76rem; border-radius: 6px; margin-right: 4px; }
+  </style>
+</head>
+<body>
+  <div class="admin-wrap">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;">
+      <h2>MOSALAM <span class="accent">StructX</span> · License &amp; Release Admin</h2>
+      <a href="index.html" class="btn btn-outline btn-sm">← Back to Website</a>
+    </div>
+
+    <div class="panel" id="authPanel">
+      <strong>Admin Authentication</strong>
+      <div class="form-row">
+        <input id="apiUrl" placeholder="Supabase Edge Function URL" />
+        <input id="adminSecret" type="password" placeholder="STRUCTX_ADMIN_SECRET" />
+        <button class="btn btn-primary" onclick="loadAll()">Connect &amp; Load</button>
+      </div>
+      <div id="authMsg" style="margin-top:8px;font-size:0.84rem;color:var(--muted);"></div>
+    </div>
+
+    <div class="panel">
+      <strong>Generate Single-Device License Key</strong>
+      <div class="form-row">
+        <input id="newEmail" type="email" placeholder="Customer Email (required)" />
+        <input id="newName" placeholder="Customer Name (optional)" />
+        <select id="newPlan">
+          <option value="yearly">Yearly (365 days)</option>
+          <option value="monthly">Monthly (30 days)</option>
+          <option value="trial">Trial (7 days)</option>
+          <option value="lifetime">Lifetime</option>
+        </select>
+        <button class="btn btn-primary" onclick="createLicense()">+ Generate Key</button>
+      </div>
+      <div id="createdResult" class="mono" style="margin-top:10px;color:var(--green);"></div>
+    </div>
+
+    <div class="panel">
+      <strong>Active Licenses (<span id="licCount">0</span>)</strong>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead><tr><th>License Key</th><th>Email</th><th>Plan</th><th>Device ID</th><th>Version</th><th>Status</th><th>Expires</th><th>Actions</th></tr></thead>
+          <tbody id="licBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script src="config.js"></script>
+  <script>
+    document.getElementById('apiUrl').value = localStorage.getItem('structx_api_url') || window.STRUCTX_CONFIG.API_BASE_URL;
+    function headers() {
+      const secret = document.getElementById('adminSecret').value.trim();
+      return { 'Content-Type': 'application/json', 'x-admin-secret': secret };
+    }
+    function base() {
+      const u = document.getElementById('apiUrl').value.trim().replace(/\/$/, '');
+      localStorage.setItem('structx_api_url', u);
+      return u;
+    }
+    async function loadAll() {
+      const msg = document.getElementById('authMsg');
+      msg.textContent = 'Loading...';
+      try {
+        const res = await fetch(base() + '/admin/list', { method: 'POST', headers: headers(), body: '{}' });
+        const data = await res.json();
+        if (!data.ok) { msg.textContent = 'Error: ' + data.message; return; }
+        msg.textContent = `Connected · ${data.licenses.length} licenses, ${data.trials.length} trials, ${data.releases.length} releases.`;
+        document.getElementById('licCount').textContent = data.licenses.length;
+        document.getElementById('licBody').innerHTML = data.licenses.map(l => `
+          <tr>
+            <td class="mono">${l.license_key}</td>
+            <td>${l.email}</td>
+            <td>${l.plan_type}</td>
+            <td class="mono">${l.device_id || '<em>Unbound</em>'}</td>
+            <td class="mono">${l.last_app_version || '—'}</td>
+            <td class="pill-${l.status}">${l.status}</td>
+            <td>${l.expires_at ? l.expires_at.slice(0,10) : 'Lifetime'}</td>
+            <td>
+              <button class="btn btn-outline btn-sm" onclick="resetDev('${l.id}')">Reset PC</button>
+              <button class="btn btn-outline btn-sm" onclick="toggleStatus('${l.id}','${l.status === 'active' ? 'suspended' : 'active'}')">${l.status === 'active' ? 'Suspend' : 'Activate'}</button>
+            </td>
+          </tr>
+        `).join('');
+      } catch (e) { msg.textContent = 'Network error: ' + e; }
+    }
+    async function createLicense() {
+      const email = document.getElementById('newEmail').value.trim();
+      const customer_name = document.getElementById('newName').value.trim();
+      const plan_type = document.getElementById('newPlan').value;
+      const res = await fetch(base() + '/admin/create-license', { method: 'POST', headers: headers(), body: JSON.stringify({ email, customer_name, plan_type }) });
+      const data = await res.json();
+      if (data.ok) {
+        document.getElementById('createdResult').textContent = `✓ Created: ${data.license.license_key} for ${data.license.email}`;
+        loadAll();
+      } else alert(data.message);
+    }
+    async function resetDev(id) {
+      if (!confirm('Reset Device ID binding so user can activate on a new PC?')) return;
+      await fetch(base() + '/admin/reset-device', { method: 'POST', headers: headers(), body: JSON.stringify({ id }) });
+      loadAll();
+    }
+    async function toggleStatus(id, status) {
+      await fetch(base() + '/admin/set-status', { method: 'POST', headers: headers(), body: JSON.stringify({ id, status }) });
+      loadAll();
+    }
+  </script>
+</body>
+</html>
