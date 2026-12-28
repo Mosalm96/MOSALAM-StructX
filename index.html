@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MOSALAM StructX — ETABS Automation &amp; ASCE 7 Engineering Suite</title>
+  <meta name="description" content="MOSALAM StructX V1.00 — Integrated ETABS Modeling, Auto-Loading, 15 ASCE 7 Analysis Checks & RC Design Platform." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="blueprint-bg" aria-hidden="true"></div>
+  <div class="ambient-glow" aria-hidden="true"></div>
+
+  <!-- Top Navigation -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#" class="brand">
+        <div class="logo-badge">
+          <svg viewBox="0 0 64 64" width="28" height="28" fill="none">
+            <path d="M14 45 V23 L28 36 L34 29 L44 37 L52 27 V45" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+            <line x1="34" y1="45" x2="34" y2="39" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/>
+            <circle cx="51.5" cy="16.5" r="3.5" fill="#FFFFFF"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">MOSALAM <span class="accent">StructX</span></span>
+          <span class="brand-tag" id="navVersion">V1.00</span>
+        </div>
+      </a>
+
+      <nav class="nav-links">
+        <a href="#modules" data-i18n="nav_modules">Modules</a>
+        <a href="#checks" data-i18n="nav_checks">15 ASCE 7 Checks</a>
+        <a href="#pricing" data-i18n="nav_pricing">Licensing</a>
+        <a href="#releases" data-i18n="nav_releases">Releases</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button id="langToggle" class="btn btn-ghost" title="Switch Language">العربية</button>
+        <a id="navDownloadBtn" href="#download" class="btn btn-primary" data-i18n="nav_download">Download V1.00</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero" id="download">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <div class="pill-badge">
+          <span class="dot-live"></span>
+          <span id="heroVersionBadge" data-i18n="hero_badge">NEW RELEASE · MOSALAM StructX V1.00 · ETABS 18–22 READY</span>
+        </div>
+        <h1 data-i18n="hero_title">Engineer Faster. Verify Every ASCE 7 Check in Seconds.</h1>
+        <p class="hero-sub" data-i18n="hero_sub">
+          The all-in-one desktop companion for ETABS structural engineers — from DXF geometry generation and automated loading to 15 live ASCE 7 seismic &amp; wind audits and RC design.
+        </p>
+
+        <div class="hero-cta">
+          <a id="primaryDownloadBtn" href="#" class="btn btn-primary btn-lg">
+            <span data-i18n="btn_download">Download Installer</span>
+            <span class="mono-tag" id="downloadVersionTag">V1.00 · 17.3 MB</span>
+          </a>
+          <a href="#pricing" class="btn btn-outline btn-lg" data-i18n="btn_trial">Start 7-Day Free Trial</a>
+        </div>
+
+        <div class="hero-meta">
+          <span data-i18n="meta_os">Windows 10/11 (x64)</span>
+          <span>•</span>
+          <span data-i18n="meta_etabs">CSI ETABS 18 / 19 / 20 / 21 / 22</span>
+          <span>•</span>
+          <span data-i18n="meta_tests">2,153 Verified Engineering Tests</span>
+        </div>
+      </div>
+
+      <!-- Interactive App Telemetry Preview Card -->
+      <div class="hero-visual">
+        <div class="studio-preview">
+          <div class="preview-topbar">
+            <div class="window-dots"><span></span><span></span><span></span></div>
+            <span class="preview-title">MOSALAM StructX V1.00 · Building Health Command Center</span>
+            <span class="status-pill-ok">● ETABS 22 Connected</span>
+          </div>
+          <div class="preview-kpis">
+            <div class="kpi-mini kpi-green">
+              <div class="kpi-lbl">PERIOD CAP (Cu·Ta)</div>
+              <div class="kpi-val">PASS</div>
+              <div class="kpi-sub">ETABS T_used 0.987s ≤ 0.988s</div>
+            </div>
+            <div class="kpi-mini kpi-green">
+              <div class="kpi-lbl">SEISMIC DRIFT</div>
+              <div class="kpi-val">0.00389</div>
+              <div class="kpi-sub">25.9% of 0.0150 Limit</div>
+            </div>
+            <div class="kpi-mini kpi-orange">
+              <div class="kpi-lbl">BASE SHEAR MRSA</div>
+              <div class="kpi-val">×1.068</div>
+              <div class="kpi-sub">Auto-Scale Ready (100%)</div>
+            </div>
+            <div class="kpi-mini kpi-green">
+              <div class="kpi-lbl">P-DELTA (θmax)</div>
+              <div class="kpi-val">0.0947</div>
+              <div class="kpi-sub">PASS · Neglectable ≤ 0.10</div>
+            </div>
+          </div>
+          <div class="preview-health">
+            <div class="health-head">
+              <span>BUILDING HEALTH SCORE</span>
+              <strong class="text-green">15 / 15 Checks Verified</strong>
+            </div>
+            <div class="health-bar"><div class="health-fill" style="width: 94%;"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6 Workflow Modules -->
+  <section class="section" id="modules">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-eyebrow" data-i18n="mod_eyebrow">COMPLETE WORKFLOW</span>
+        <h2 data-i18n="mod_title">6 Integrated Engineering Modules</h2>
+        <p data-i18n="mod_sub">Every step of your ETABS project unified inside one ultra-fast, half-screen-ready studio.</p>
+      </div>
+      <div class="modules-grid" id="modulesGrid"></div>
+    </div>
+  </section>
+
+  <!-- 15 ASCE 7 Checks -->
+  <section class="section section-alt" id="checks">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-eyebrow" data-i18n="chk_eyebrow">AUTOMATED VERIFICATION</span>
+        <h2 data-i18n="chk_title">15 Live ASCE 7 &amp; ETABS Analysis Checks</h2>
+        <p data-i18n="chk_sub">Read-only COM telemetry directly from your analyzed ETABS model — zero manual spreadsheets, zero copy-paste errors.</p>
+      </div>
+      <div class="checks-grid" id="checksGrid"></div>
+    </div>
+  </section>
+
+  <!-- Licensing & Single-Device Activation -->
+  <section class="section" id="pricing">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-eyebrow" data-i18n="lic_eyebrow">SIMPLE &amp; SECURE ACTIVATION</span>
+        <h2 data-i18n="lic_title">Instant Single-Device Licensing</h2>
+        <p data-i18n="lic_sub">Activated securely via Email + License Key bound to your PC's Hardware Device ID, with 14-day offline grace for site work.</p>
+      </div>
+      <div class="pricing-grid">
+        <div class="price-card">
+          <div class="plan-name" data-i18n="plan_trial">7-Day Free Trial</div>
+          <div class="plan-price">$0 <span data-i18n="per_7d">/ 7 days</span></div>
+          <ul class="plan-list">
+            <li data-i18n="f_all6">All 6 Workflow Modules unlocked</li>
+            <li data-i18n="f_all15">All 15 ASCE 7 Analysis Checks</li>
+            <li data-i18n="f_instant">Instant in-app activation with Email</li>
+            <li data-i18n="f_1pc">1 Physical PC (Hardware Device ID)</li>
+          </ul>
+          <a href="#download" class="btn btn-outline btn-block" data-i18n="btn_start_trial">Download &amp; Start Trial</a>
+        </div>
+
+        <div class="price-card price-featured">
+          <div class="featured-tag" data-i18n="most_popular">MOST POPULAR</div>
+          <div class="plan-name" data-i18n="plan_pro">StructX Annual Pro</div>
+          <div class="plan-price" data-i18n="plan_contact">Contact Sales</div>
+          <ul class="plan-list">
+            <li data-i18n="f_all6">All 6 Workflow Modules unlocked</li>
+            <li data-i18n="f_all15">All 15 ASCE 7 Checks + Excel Reports</li>
+            <li data-i18n="f_updates">Automatic V1.x Cloud Updates included</li>
+            <li data-i18n="f_offline">14-Day Offline Grace Token</li>
+            <li data-i18n="f_transfer">Free Device Transfer via Support</li>
+          </ul>
+          <a href="mailto:support@mosalam-structx.com?subject=MOSALAM%20StructX%20License%20Request" class="btn btn-primary btn-block" data-i18n="btn_request_key">Request License Key</a>
+        </div>
+
+        <div class="price-card">
+          <div class="plan-name" data-i18n="plan_office">Engineering Office</div>
+          <div class="plan-price" data-i18n="plan_custom">Multi-Seat</div>
+          <ul class="plan-list">
+            <li data-i18n="f_seats">5+ Individual Device-ID Licenses</li>
+            <li data-i18n="f_priority">Priority Engineering Support</li>
+            <li data-i18n="f_custom">Custom Code Profile Templates</li>
+            <li data-i18n="f_updates">Automatic Cloud Updates</li>
+          </ul>
+          <a href="mailto:support@mosalam-structx.com?subject=MOSALAM%20StructX%20Office%20Plan" class="btn btn-outline btn-block" data-i18n="btn_contact">Contact Team</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Live Auto-Updated Release History -->
+  <section class="section section-alt" id="releases">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-eyebrow" data-i18n="rel_eyebrow">AUTO-SYNCED RELEASES</span>
+        <h2 data-i18n="rel_title">Latest Release Notes</h2>
+      </div>
+      <div class="release-card" id="latestReleaseCard">
+        <div class="release-head">
+          <div>
+            <span class="mono-badge" id="relVersion">V1.00</span>
+            <h3 id="relTitle">MOSALAM StructX V1.00 — Launch Edition</h3>
+          </div>
+          <a id="relDownloadBtn" href="#" class="btn btn-primary" data-i18n="btn_download_exe">Download Setup.exe</a>
+        </div>
+        <pre class="release-notes" id="relNotes">Loading latest release info...</pre>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>© 2026 MOSALAM Structural Engineering · MOSALAM StructX</span>
+      <a href="admin.html" class="admin-link">Admin Portal</a>
+    </div>
+  </footer>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
