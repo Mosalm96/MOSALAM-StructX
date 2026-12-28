@@ -1,6 +1,6 @@
 // Configure your live Supabase Edge Function URL after deploying `structx-api`
 window.STRUCTX_CONFIG = {
-  API_BASE_URL: "https://YOUR_PROJECT_REF.supabase.co/functions/v1/structx-api",
+  API_BASE_URL: "https://ibphrjdcvxrgdrsuzsao.supabase.co/functions/v1/structx-api",
   FALLBACK_RELEASE: {
     version: "1.00",
     release_title: "MOSALAM StructX V1.00 — Launch Edition",
